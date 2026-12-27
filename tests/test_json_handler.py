@@ -14,8 +14,9 @@ class FakeS3Client:
     def __init__(self):
         self.downloads = []
 
-    def download_file(self, bucket, key, local_path):
+    def download_file(self, bucket, key, local_path) -> None:
         self.downloads.append((bucket, key))
+        return None
 
 
 class JsonInputHandlerTest(unittest.TestCase):
