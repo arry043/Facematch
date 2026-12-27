@@ -7,6 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
+import src.input_handlers as handlers
+
 
 class FakeS3Client:
     """Records download requests instead of contacting S3."""
@@ -47,7 +49,7 @@ class JsonInputHandlerTest(unittest.TestCase):
         try:
             with TemporaryDirectory() as root, patch.dict(
                 sys.modules, {"boto3": boto3_mock, "dotenv": Mock()}
-            ):
+            ), patch.object(handlers, "json_handler", None, create=True):
                 from src.input_handlers.json_handler import JsonInputHandler
 
                 case_path = Path(root) / "case.json"
